@@ -46,11 +46,6 @@ export default function App() {
   const categories = useMemo(() => computeCategoriesFromProducts(products), [products]);
 
   const refreshStorefront = useCallback(async () => {
-    if (!supabaseConfigured) {
-      setProducts([]);
-      setLoadingCatalog(false);
-      return;
-    }
     try {
       const items = await api.getPublishedProducts();
       setProducts(items);
@@ -59,7 +54,7 @@ export default function App() {
     } finally {
       setLoadingCatalog(false);
     }
-  }, [supabaseConfigured]);
+  }, []);
 
   useEffect(() => {
     void refreshStorefront();
@@ -78,17 +73,27 @@ export default function App() {
     }
   }, [cart]);
 
+  const [searchQuery, setSearchQuery] = useState<string>(() => window.location.search || '');
+
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname || '/');
+    const onPopState = () => {
+      setPathname(window.location.pathname || '/');
+      setSearchQuery(window.location.search || '');
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = useCallback((nextPath: string) => {
-    if (nextPath !== window.location.pathname) {
-      window.history.pushState({}, '', nextPath);
+  const navigate = useCallback((nextUrl: string) => {
+    const [nextPath, nextSearch = ''] = nextUrl.split('?');
+    const formattedSearch = nextSearch ? `?${nextSearch}` : '';
+    const fullTarget = `${nextPath}${formattedSearch}`;
+    const currentFull = `${window.location.pathname}${window.location.search}`;
+    if (fullTarget !== currentFull) {
+      window.history.pushState({}, '', fullTarget);
     }
-    setPathname(nextPath);
+    setPathname(nextPath || '/');
+    setSearchQuery(formattedSearch);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -96,33 +101,33 @@ export default function App() {
     if (pathname.startsWith('/product/')) return;
     if (pathname === '/new-arrivals') {
       updatePageSeo({
-        title: 'Just Dropped — New Arrivals | MOOD BOUTIQUE',
-        description: 'Shop the latest street-inspired fashion arrivals at MOOD BOUTIQUE.',
+        title: 'Just Dropped — New Arrivals | mOOd BOUTIQUE',
+        description: 'Shop the latest street-inspired fashion arrivals at mOOd BOUTIQUE.',
         path: '/new-arrivals',
       });
     } else if (pathname === '/shop' || pathname === '/collections') {
       updatePageSeo({
-        title: 'Shop Collection | MOOD BOUTIQUE',
+        title: 'Shop Collection | mOOd BOUTIQUE',
         description: 'Browse hoodies, cargos, boxy tees, and urban essentials in KES.',
         path: pathname,
       });
     } else if (pathname === '/about') {
       updatePageSeo({
-        title: 'About Us | MOOD BOUTIQUE',
-        description: 'More than fashion. It is a mood. Discover the MOOD BOUTIQUE story.',
+        title: 'About Us | mOOd BOUTIQUE',
+        description: 'What is your mood today? Discover the mOOd BOUTIQUE story.',
         path: '/about',
       });
     } else if (pathname === '/contact') {
       updatePageSeo({
-        title: 'Contact & Shipping | MOOD BOUTIQUE',
+        title: 'Contact & Shipping | mOOd BOUTIQUE',
         description: 'WhatsApp concierge, Nairobi delivery info, and size exchange policy.',
         path: '/contact',
       });
     } else {
       updatePageSeo({
-        title: 'MOOD BOUTIQUE — Wear The Mood | Contemporary Street Fashion',
+        title: 'mOOd BOUTIQUE — What Is Your Mood Today? | Street Fashion',
         description:
-          'Discover street-inspired fashion made for your everyday statement. Shop MOOD BOUTIQUE drops priced in KES.',
+          'What is your mood today? Shop mOOd BOUTIQUE contemporary streetwear priced in KES.',
         path: '/',
       });
     }
@@ -221,9 +226,12 @@ export default function App() {
     }
 
     if (pathname === '/shop') {
+      const initialCat = new URLSearchParams(searchQuery).get('category') || 'All';
       return (
         <ShopPage
+          key={`shop-${initialCat}`}
           mode="shop"
+          initialCategory={initialCat}
           products={products}
           categories={categories}
           onNavigate={navigate}
@@ -236,6 +244,7 @@ export default function App() {
     if (pathname === '/new-arrivals') {
       return (
         <ShopPage
+          key="new-arrivals"
           mode="new-arrivals"
           products={products}
           categories={categories}
@@ -247,9 +256,12 @@ export default function App() {
     }
 
     if (pathname === '/collections') {
+      const initialCat = new URLSearchParams(searchQuery).get('category') || 'All';
       return (
         <ShopPage
+          key={`collections-${initialCat}`}
           mode="collections"
+          initialCategory={initialCat}
           products={products}
           categories={categories}
           onNavigate={navigate}
@@ -285,7 +297,6 @@ export default function App() {
 
     return (
       <HomePage
-        supabaseConfigured={supabaseConfigured}
         loading={loadingCatalog}
         products={products}
         categories={categories}
@@ -297,7 +308,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#0B0B0D]">
+    <div className="flex min-h-screen flex-col bg-[#F5F7FA] text-[#071220]">
       <Navbar
         currentPath={pathname}
         cartCount={cartCount}
@@ -330,7 +341,7 @@ export default function App() {
       />
 
       {toast && (
-        <div className="fixed right-4 bottom-4 z-50 bg-[#0B0B0D] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-[#FAF8F5] uppercase shadow-xl">
+        <div className="fixed right-4 bottom-4 z-50 bg-[#071220] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-xl">
           {toast}
         </div>
       )}

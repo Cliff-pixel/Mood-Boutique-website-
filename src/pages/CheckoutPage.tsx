@@ -106,32 +106,32 @@ export function CheckoutPage({
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
-        <div className="border border-[#E4DFD6] bg-[#FAF8F5] p-6 sm:p-10">
+        <div className="border border-[#D5DDE6] bg-white p-6 sm:p-10">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0B0B0D]" />
+            <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#143252]" />
             <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#8B6F4E] uppercase">
-                Order Recorded in Supabase · {formatOrderStatus(confirmation.status)}
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#234B75] uppercase">
+                Order Confirmed · {formatOrderStatus(confirmation.status)}
               </p>
-              <h1 className="font-display mt-1 text-3xl font-bold tracking-wide uppercase">
+              <h1 className="font-display mt-1 text-3xl font-bold tracking-wide text-[#0B1E33] uppercase">
                 Order {confirmation.order_number}
               </h1>
-              <p className="mt-2 text-sm text-[#646368]">
+              <p className="mt-2 text-sm text-[#4F6073]">
                 Your order and stock reservation are saved securely. Current status:{' '}
-                <strong className="text-[#0B0B0D]">{formatOrderStatus(confirmation.status)}</strong>.
+                <strong className="text-[#0B1E33]">{formatOrderStatus(confirmation.status)}</strong>.
               </p>
             </div>
           </div>
 
           {mpesaStatusMsg && (
-            <div className="mt-6 border border-[#0B0B0D] bg-[#F3EFEA] p-4 text-sm text-[#0B0B0D]">
+            <div className="mt-6 border border-[#143252] bg-[#EBF0F5] p-4 text-sm text-[#0B1E33]">
               <p className="font-semibold">M-Pesa STK Push Initiated</p>
-              <p className="mt-1 text-[#646368]">{mpesaStatusMsg}</p>
+              <p className="mt-1 text-[#4F6073]">{mpesaStatusMsg}</p>
             </div>
           )}
 
           {mpesaError && (
-            <div className="mt-6 flex items-start gap-2.5 border border-[#9A3412]/40 bg-[#F3EFEA] p-4 text-sm text-[#9A3412]">
+            <div className="mt-6 flex items-start gap-2.5 border border-[#9F2B2B]/40 bg-[#EBF0F5] p-4 text-sm text-[#9F2B2B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
                 <p className="font-semibold">M-Pesa STK Push Not Sent</p>
@@ -140,9 +140,9 @@ export function CheckoutPage({
             </div>
           )}
 
-          <div className="mt-6 border border-[#E4DFD6] bg-[#F3EFEA] p-4">
+          <div className="mt-6 border border-[#D5DDE6] bg-[#EBF0F5] p-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#0B1E33] uppercase">
                 WhatsApp Order Summary
               </p>
               <button
@@ -152,12 +152,12 @@ export function CheckoutPage({
                   setCopiedMsg(true);
                   setTimeout(() => setCopiedMsg(false), 2000);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#143252] underline underline-offset-4"
               >
                 <Copy className="h-3.5 w-3.5" /> {copiedMsg ? 'Copied' : 'Copy Text'}
               </button>
             </div>
-            <pre className="mt-3 overflow-x-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#1C1C20]">
+            <pre className="mt-3 overflow-x-auto font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#0A111A]">
               {confirmation.whatsapp_message}
             </pre>
           </div>
@@ -167,14 +167,14 @@ export function CheckoutPage({
               href={waHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 bg-[#0B0B0D] px-6 text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase hover:bg-[#1C1C20]"
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 bg-[#143252] px-6 text-xs font-semibold tracking-[0.16em] text-white uppercase hover:bg-[#1D446E]"
             >
               <MessageCircle className="h-4 w-4" /> Send Order on WhatsApp
             </a>
             <button
               type="button"
               onClick={() => onNavigate('/shop')}
-              className="inline-flex h-12 items-center justify-center border border-[#0B0B0D] px-6 text-xs font-semibold tracking-[0.16em] text-[#0B0B0D] uppercase hover:bg-[#F3EFEA]"
+              className="inline-flex h-12 items-center justify-center border border-[#143252] bg-white px-6 text-xs font-semibold tracking-[0.16em] text-[#0B1E33] uppercase hover:bg-[#EBF0F5]"
             >
               Continue Shopping
             </button>
@@ -187,14 +187,16 @@ export function CheckoutPage({
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold uppercase">Your Bag Is Empty</h1>
-        <p className="mt-3 text-sm text-[#646368]">
+        <h1 className="font-display text-3xl font-bold text-[#0B1E33] uppercase">
+          Your Bag Is Empty
+        </h1>
+        <p className="mt-3 text-sm text-[#4F6073]">
           Add streetwear pieces to your bag before checking out.
         </p>
         <button
           type="button"
           onClick={() => onNavigate('/shop')}
-          className="mt-6 inline-flex h-12 items-center bg-[#0B0B0D] px-8 text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase"
+          className="mt-6 inline-flex h-12 items-center bg-[#143252] px-8 text-xs font-semibold tracking-[0.16em] text-white uppercase hover:bg-[#1D446E]"
         >
           Shop Collection
         </button>
@@ -204,11 +206,11 @@ export function CheckoutPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <div className="border-b border-[#E4DFD6] pb-6">
-        <p className="text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
-          MOOD BOUTIQUE · KES Checkout
+      <div className="border-b border-[#D5DDE6] pb-6">
+        <p className="text-xs font-semibold tracking-[0.2em] text-[#234B75] uppercase">
+          mOOd BOUTIQUE · KES Checkout
         </p>
-        <h1 className="font-display mt-1 text-3xl font-bold tracking-wide uppercase sm:text-4xl">
+        <h1 className="font-display mt-1 text-3xl font-bold tracking-wide text-[#0B1E33] uppercase sm:text-4xl">
           Complete Your Order
         </h1>
       </div>
@@ -216,14 +218,16 @@ export function CheckoutPage({
       <form onSubmit={handleSubmit} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-7">
           {error && (
-            <div className="flex items-start gap-2 border border-[#9A3412] bg-[#F3EFEA] p-4 text-sm text-[#9A3412]">
+            <div className="flex items-start gap-2 border border-[#9F2B2B] bg-[#EBF0F5] p-4 text-sm text-[#9F2B2B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           <div className="space-y-4">
-            <h2 className="font-display text-xl font-bold uppercase">1. Delivery Details</h2>
+            <h2 className="font-display text-xl font-bold text-[#0B1E33] uppercase">
+              1. Delivery Details
+            </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
@@ -236,7 +240,7 @@ export function CheckoutPage({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="e.g. Amina Wanjiku"
-                  className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                 />
               </div>
 
@@ -250,7 +254,7 @@ export function CheckoutPage({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="0712 345 678"
-                  className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                 />
               </div>
             </div>
@@ -264,7 +268,7 @@ export function CheckoutPage({
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
               />
             </div>
 
@@ -278,7 +282,7 @@ export function CheckoutPage({
                 value={deliveryLocation}
                 onChange={(e) => setDeliveryLocation(e.target.value)}
                 placeholder="e.g. Kilimani, Argwings Kodhek Rd / Mombasa CBD"
-                className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
               />
             </div>
 
@@ -291,13 +295,13 @@ export function CheckoutPage({
                 value={deliveryNotes}
                 onChange={(e) => setDeliveryNotes(e.target.value)}
                 placeholder="Gate code, landmark, preferred rider window..."
-                className="mt-1.5 w-full border border-[#E4DFD6] bg-white p-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                className="mt-1.5 w-full border border-[#D5DDE6] bg-white p-3 text-sm focus:border-[#143252] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="space-y-4 border-t border-[#E4DFD6] pt-6">
-            <h2 className="font-display text-xl font-bold uppercase">
+          <div className="space-y-4 border-t border-[#D5DDE6] pt-6">
+            <h2 className="font-display text-xl font-bold text-[#0B1E33] uppercase">
               2. Payment & Order Channel
             </h2>
 
@@ -305,8 +309,8 @@ export function CheckoutPage({
               <label
                 className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
                   paymentMethod === 'whatsapp'
-                    ? 'border-[#0B0B0D] bg-[#F3EFEA]'
-                    : 'border-[#E4DFD6] bg-white'
+                    ? 'border-[#143252] bg-[#EBF0F5]'
+                    : 'border-[#D5DDE6] bg-white'
                 }`}
               >
                 <input
@@ -315,15 +319,15 @@ export function CheckoutPage({
                   value="whatsapp"
                   checked={paymentMethod === 'whatsapp'}
                   onChange={() => setPaymentMethod('whatsapp')}
-                  className="mt-1 accent-[#0B0B0D]"
+                  className="mt-1 accent-[#143252]"
                 />
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#0B1E33]">
                     <MessageCircle className="h-4 w-4" />
                     Order via WhatsApp Concierge
                   </div>
-                  <p className="mt-1 text-xs text-[#646368]">
-                    Records your order in Supabase as Pending WhatsApp and generates a formatted WhatsApp checkout message.
+                  <p className="mt-1 text-xs text-[#4F6073]">
+                    Saves your order as Pending WhatsApp and generates a formatted WhatsApp checkout message.
                   </p>
                 </div>
               </label>
@@ -331,8 +335,8 @@ export function CheckoutPage({
               <label
                 className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
                   paymentMethod === 'mpesa_stk'
-                    ? 'border-[#0B0B0D] bg-[#F3EFEA]'
-                    : 'border-[#E4DFD6] bg-white'
+                    ? 'border-[#143252] bg-[#EBF0F5]'
+                    : 'border-[#D5DDE6] bg-white'
                 }`}
               >
                 <input
@@ -341,15 +345,15 @@ export function CheckoutPage({
                   value="mpesa_stk"
                   checked={paymentMethod === 'mpesa_stk'}
                   onChange={() => setPaymentMethod('mpesa_stk')}
-                  className="mt-1 accent-[#0B0B0D]"
+                  className="mt-1 accent-[#143252]"
                 />
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#0B1E33]">
                     <Smartphone className="h-4 w-4" />
                     M-Pesa Express (Safaricom Daraja STK Push)
                   </div>
-                  <p className="mt-1 text-xs text-[#646368]">
-                    Requires live Daraja server/edge credentials; if unavailable on static hosting, your order saves as Awaiting M-Pesa with WhatsApp confirmation ready.
+                  <p className="mt-1 text-xs text-[#4F6073]">
+                    Sends an M-Pesa prompt when enabled, or saves your order as Awaiting M-Pesa with WhatsApp confirmation ready.
                   </p>
                 </div>
               </label>
@@ -357,8 +361,8 @@ export function CheckoutPage({
               <label
                 className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors ${
                   paymentMethod === 'pay_on_delivery'
-                    ? 'border-[#0B0B0D] bg-[#F3EFEA]'
-                    : 'border-[#E4DFD6] bg-white'
+                    ? 'border-[#143252] bg-[#EBF0F5]'
+                    : 'border-[#D5DDE6] bg-white'
                 }`}
               >
                 <input
@@ -367,11 +371,13 @@ export function CheckoutPage({
                   value="pay_on_delivery"
                   checked={paymentMethod === 'pay_on_delivery'}
                   onChange={() => setPaymentMethod('pay_on_delivery')}
-                  className="mt-1 accent-[#0B0B0D]"
+                  className="mt-1 accent-[#143252]"
                 />
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">Pay on Delivery (Nairobi Rider)</p>
-                  <p className="mt-1 text-xs text-[#646368]">
+                  <p className="text-sm font-semibold text-[#0B1E33]">
+                    Pay on Delivery (Nairobi Rider)
+                  </p>
+                  <p className="mt-1 text-xs text-[#4F6073]">
                     Settle via M-Pesa or cash upon doorstep inspection in Nairobi.
                   </p>
                 </div>
@@ -381,9 +387,11 @@ export function CheckoutPage({
         </div>
 
         <div className="lg:col-span-5">
-          <div className="border border-[#E4DFD6] bg-[#F3EFEA] p-6">
-            <h2 className="font-display text-xl font-bold uppercase">Order Summary</h2>
-            <ul className="mt-5 divide-y divide-[#E4DFD6]">
+          <div className="border border-[#D5DDE6] bg-[#EBF0F5] p-6">
+            <h2 className="font-display text-xl font-bold text-[#0B1E33] uppercase">
+              Order Summary
+            </h2>
+            <ul className="mt-5 divide-y divide-[#D5DDE6]">
               {items.map((item) => (
                 <li
                   key={`${item.productId}-${item.size}-${item.color}`}
@@ -393,31 +401,31 @@ export function CheckoutPage({
                     src={item.imageUrl}
                     alt={item.name}
                     referrerPolicy="no-referrer"
-                    className="h-16 w-12 shrink-0 bg-[#E4DFD6] object-cover"
+                    className="h-16 w-12 shrink-0 bg-[#D5DDE6] object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-[#0B0B0D]">{item.name}</p>
-                    <p className="mt-0.5 text-[11px] text-[#646368]">
+                    <p className="truncate text-xs font-semibold text-[#0A111A]">{item.name}</p>
+                    <p className="mt-0.5 text-[11px] text-[#4F6073]">
                       Size {item.size} · {item.color} · Qty {item.quantity}
                     </p>
                   </div>
-                  <span className="font-mono-num text-xs font-semibold tabular-nums">
+                  <span className="font-mono-num text-xs font-semibold text-[#0B1E33] tabular-nums">
                     {formatKes(item.priceKes * item.quantity)}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 space-y-2 border-t border-[#E4DFD6] pt-4 text-sm">
-              <div className="flex justify-between text-[#646368]">
+            <div className="mt-5 space-y-2 border-t border-[#D5DDE6] pt-4 text-sm">
+              <div className="flex justify-between text-[#4F6073]">
                 <span>Subtotal</span>
                 <span className="font-mono-num tabular-nums">{formatKes(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-[#646368]">
+              <div className="flex justify-between text-[#4F6073]">
                 <span>Delivery Fee</span>
                 <span className="font-mono-num tabular-nums">{formatKes(deliveryFeeKes)}</span>
               </div>
-              <div className="flex justify-between border-t border-[#E4DFD6] pt-3 text-base font-bold text-[#0B0B0D]">
+              <div className="flex justify-between border-t border-[#D5DDE6] pt-3 text-base font-bold text-[#0B1E33]">
                 <span>Total</span>
                 <span className="font-mono-num tabular-nums">{formatKes(total)}</span>
               </div>
@@ -426,7 +434,7 @@ export function CheckoutPage({
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 flex h-12 w-full items-center justify-center bg-[#0B0B0D] text-xs font-semibold tracking-[0.18em] text-[#FAF8F5] uppercase transition-colors hover:bg-[#1C1C20] disabled:opacity-50"
+              className="mt-6 flex h-12 w-full items-center justify-center bg-[#143252] text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#1D446E] disabled:opacity-50"
             >
               {submitting
                 ? 'Placing Order...'

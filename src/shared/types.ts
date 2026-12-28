@@ -1,21 +1,50 @@
+export type CatalogCategory = 'Shirts' | 'Jackets' | 'Trousers' | 'Shoes';
+
 export type MainCategory =
+  | CatalogCategory
   | 'Streetwear'
   | 'Tops'
   | 'Bottoms'
   | 'Dresses'
-  | 'Shoes'
   | 'Accessories';
 
+export const CATALOG_CATEGORIES: CatalogCategory[] = [
+  'Shirts',
+  'Jackets',
+  'Trousers',
+  'Shoes',
+];
+
 export const MAIN_CATEGORIES: MainCategory[] = [
+  'Shirts',
+  'Jackets',
+  'Trousers',
+  'Shoes',
   'Streetwear',
   'Tops',
   'Bottoms',
   'Dresses',
-  'Shoes',
   'Accessories',
 ];
 
-export const STANDARD_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'] as const;
+export const STANDARD_SIZES = [
+  'XS',
+  'S',
+  'M',
+  'L',
+  'XL',
+  'XXL',
+  '30',
+  '32',
+  '34',
+  '36',
+  '40',
+  '41',
+  '42',
+  '43',
+  '44',
+  'One Size',
+] as const;
 
 export type OrderStatus =
   | 'pending_whatsapp'

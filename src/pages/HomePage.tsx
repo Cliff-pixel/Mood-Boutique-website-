@@ -1,11 +1,21 @@
-import { ArrowRight, ArrowUpRight, Database, Instagram, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { MoodLogo } from '../components/MoodLogo.tsx';
 import { ProductCard } from '../components/ProductCard.tsx';
 import { formatKes } from '../lib/format.ts';
-import { STANDARD_SIZES, type CategorySummary, type Product } from '../shared/types.ts';
+import {
+  CATALOG_CATEGORIES,
+  STANDARD_SIZES,
+  type CategorySummary,
+  type Product,
+} from '../shared/types.ts';
+
+const HERO_IMAGE = '/src/assets/images/mood_editorial_hero_1798423275857.jpg';
+const STOREFRONT_IMAGE = '/assets/aistudio/Store_Front_MOOD_f96352ad.png';
+const LOOKBOOK_PORTRAIT = '/src/assets/images/mood_atelier_lookbook_1798423277388.jpg';
+const STUDIO_FLATLAY = '/src/assets/images/mood_navy_flatlay_1798423276641.jpg';
 
 interface HomePageProps {
-  supabaseConfigured: boolean;
   loading: boolean;
   products: Product[];
   categories: CategorySummary[];
@@ -15,10 +25,8 @@ interface HomePageProps {
 }
 
 export function HomePage({
-  supabaseConfigured,
   loading,
   products,
-  categories,
   onNavigate,
   onQuickView,
   onQuickAdd,
@@ -29,17 +37,26 @@ export function HomePage({
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc' | 'popular'>('newest');
 
+  const catalogCards = useMemo(() => {
+    return CATALOG_CATEGORIES.map((catName) => {
+      const items = products.filter((p) => p.category === catName);
+      const preferredCover =
+        items.find((p) => p.isBestSeller)?.images[0]?.url ||
+        items[0]?.images[0]?.url ||
+        STUDIO_FLATLAY;
+      return {
+        name: catName,
+        count: items.length,
+        coverImage: preferredCover,
+      };
+    });
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
     if (selectedCategory !== 'All') {
-      if (selectedCategory === 'New Arrivals') {
-        list = list.filter((p) => p.isNewArrival);
-      } else if (selectedCategory === 'Best Sellers') {
-        list = list.filter((p) => p.isBestSeller);
-      } else {
-        list = list.filter((p) => p.category === selectedCategory);
-      }
+      list = list.filter((p) => p.category === selectedCategory);
     }
 
     if (selectedSize !== 'ALL') {
@@ -65,170 +82,150 @@ export function HomePage({
     [products]
   );
 
-  const lookbookFrames = [
+  const editorialFrames = [
     {
-      src: '/src/assets/images/mood_campaign_hero_1796590726356.jpg',
-      alt: 'MOOD BOUTIQUE concrete campaign duo look',
+      src: LOOKBOOK_PORTRAIT,
+      alt: 'Architectural midnight navy wall streetwear lookbook portrait',
+      label: 'Tailored Layers',
+    },
+    {
+      src: STUDIO_FLATLAY,
+      alt: 'Folded heavyweight midnight navy hoodie, white tee, and dark selvedge denim',
+      label: 'Heavyweight Essentials',
     },
     {
       src: '/src/assets/images/charcoal_oversized_hoodie_1796590726458.jpg',
-      alt: 'Washed charcoal heavyweight hoodie lookbook frame',
-    },
-    {
-      src: '/src/assets/images/mood_lifestyle_story_1796590726477.jpg',
-      alt: 'Courtyard utility overshirt street portrait',
+      alt: 'Washed charcoal oversized hoodie editorial frame',
+      label: 'Monochrome Silhouette',
     },
     {
       src: '/src/assets/images/cropped_street_jacket_1796590727894.jpg',
-      alt: 'Noir contrast panel cropped work jacket frame',
+      alt: 'Structured cropped street work jacket lookbook frame',
+      label: 'Evening Utility',
     },
   ];
 
   return (
     <div>
-      {/* A. HERO SECTION */}
-      <section className="relative min-h-[78vh] w-full overflow-hidden bg-[#0B0B0D]">
+      {/* A. FLAGSHIP CAMPAIGN HERO */}
+      <section className="relative min-h-[82vh] w-full overflow-hidden bg-[#071220]">
         <img
-          src="/src/assets/images/mood_campaign_hero_1796590726356.jpg"
-          alt="MOOD BOUTIQUE street fashion campaign"
+          src={HERO_IMAGE}
+          alt="mOOd BOUTIQUE blue-hour street fashion campaign"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_center] sm:object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D]/85 via-[#0B0B0D]/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071220]/90 via-[#071220]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071220]/60 via-transparent to-transparent md:hidden" />
 
-        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 py-16 sm:px-6 md:justify-center lg:px-8">
-          <div className="max-w-xl text-[#FAF8F5]">
-            <p className="text-xs font-semibold tracking-[0.24em] text-[#E4DFD6] uppercase">
-              WEAR THE MOOD. · DROP 01
+        <div className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-end px-4 py-16 sm:px-6 md:justify-center lg:px-8">
+          <div className="max-w-lg text-white">
+            <MoodLogo variant="onDark" className="h-14 w-auto sm:h-18" />
+            <p className="mt-5 text-xs font-medium tracking-[0.26em] text-[#CBD6E2] uppercase">
+              What is your mood today?
             </p>
-            <h1 className="font-display mt-4 text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] font-bold tracking-tight uppercase">
-              STYLE IS A MOOD.
+            <h1 className="font-display mt-3 text-[clamp(2.75rem,5.8vw,4.75rem)] leading-[0.94] font-bold tracking-tight uppercase">
+              Style Is A Mood.
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#E4DFD6] sm:text-lg">
-              Discover street-inspired fashion made for your everyday statement.
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#E3E9F0]">
+              Shop shirts, jackets, trousers, and boots curated for clean everyday street style.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('/shop')}
-                className="inline-flex h-12 items-center gap-2 bg-[#FAF8F5] px-7 text-xs font-semibold tracking-[0.18em] text-[#0B0B0D] uppercase transition-colors hover:bg-[#E4DFD6]"
+                className="inline-flex h-12 items-center gap-2.5 bg-white px-7 text-xs font-semibold tracking-[0.18em] text-[#071220] uppercase whitespace-nowrap shrink-0 transition-colors hover:bg-[#EAEFF5]"
               >
-                SHOP COLLECTION <ArrowRight className="h-4 w-4" />
+                Shop Collection <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/new-arrivals')}
-                className="inline-flex h-12 items-center border border-[#FAF8F5]/70 bg-[#0B0B0D]/30 px-7 text-xs font-semibold tracking-[0.18em] text-[#FAF8F5] uppercase backdrop-blur-xs transition-colors hover:bg-[#FAF8F5] hover:text-[#0B0B0D]"
+                className="inline-flex h-12 items-center border border-white/60 bg-[#071220]/30 px-7 text-xs font-semibold tracking-[0.18em] text-white uppercase whitespace-nowrap shrink-0 backdrop-blur-xs transition-colors hover:bg-white hover:text-[#071220]"
               >
-                EXPLORE NEW ARRIVALS
+                New Arrivals
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Supabase Setup Notice when env vars are not yet connected */}
-      {!supabaseConfigured && (
-        <div className="border-b border-[#E4DFD6] bg-[#F3EFEA] px-4 py-4">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2.5 text-xs text-[#0B0B0D]">
-              <Database className="h-4 w-4 shrink-0 text-[#8B6F4E]" />
-              <span>
-                <strong>Supabase Backend Not Connected:</strong> Set{' '}
-                <code className="bg-white px-1.5 py-0.5">VITE_SUPABASE_URL</code> and{' '}
-                <code className="bg-white px-1.5 py-0.5">VITE_SUPABASE_ANON_KEY</code> to load live products, storage images, and orders.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/admin')}
-              className="shrink-0 bg-[#0B0B0D] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-[#FAF8F5] uppercase"
-            >
-              Open Admin Setup Guide
-            </button>
+      {/* B. SHOP BY CATALOGUE (SHIRTS · JACKETS · TROUSERS · SHOES) */}
+      <section className="mx-auto max-w-7xl px-4 pt-20 pb-8 sm:px-6 lg:px-8 lg:pt-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#D6DEE8] pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-medium tracking-[0.22em] text-[#1E446D] uppercase">
+              Browse By Department
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#071220] uppercase sm:text-4xl">
+              Product Catalogue
+            </h2>
           </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/shop')}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#071220] uppercase hover:text-[#1E446D]"
+          >
+            View All ({products.length}) <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
-      )}
 
-      {/* B. SHOP BY CATEGORY (Dynamic — only categories matching published products) */}
-      {categories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E4DFD6] pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
-                Curated Navigation
-              </p>
-              <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#0B0B0D] uppercase sm:text-4xl">
-                Shop by Category
-              </h2>
-            </div>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {catalogCards.map((cat) => (
             <button
+              key={cat.name}
               type="button"
-              onClick={() => onNavigate('/collections')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#0B0B0D] uppercase hover:text-[#8B6F4E]"
+              onClick={() => onNavigate(`/shop?category=${encodeURIComponent(cat.name)}`)}
+              className="group flex flex-col text-left"
             >
-              View Collections <ArrowRight className="h-3.5 w-3.5" />
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#ECEFF3] p-5 transition-colors group-hover:bg-[#E2E8F0]">
+                <img
+                  src={cat.coverImage}
+                  alt={`${cat.name} catalogue`}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="mt-3.5 flex items-baseline justify-between gap-2 border-b border-[#D6DEE8] pb-2.5">
+                <span className="font-display text-xl font-bold tracking-wide text-[#071220] uppercase">
+                  {cat.name}
+                </span>
+                <span className="font-mono-num text-xs text-[#4A5B6E] tabular-nums">
+                  {cat.count} {cat.count === 1 ? 'Item' : 'Items'}
+                </span>
+              </div>
             </button>
-          </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {categories.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(cat.name);
-                  document.getElementById('featured-catalog')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="group relative aspect-[3/4] overflow-hidden bg-[#F3EFEA] text-left"
-              >
-                {cat.coverImage && (
-                  <img
-                    src={cat.coverImage}
-                    alt={cat.name}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/80 via-[#0B0B0D]/15 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 text-[#FAF8F5]">
-                  <p className="font-display text-xl font-bold tracking-wide uppercase">
-                    {cat.name}
-                  </p>
-                  <p className="font-mono-num mt-1 text-xs text-[#E4DFD6] tabular-nums">
-                    {cat.count} {cat.count === 1 ? 'Piece' : 'Pieces'}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* C. FEATURED PRODUCTS GRID + FILTERS */}
+      {/* C. FEATURED PRODUCTS GRID + INSTANT CATALOGUE TABS */}
       <section
         id="featured-catalog"
-        className="mx-auto max-w-7xl border-t border-[#E4DFD6] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
       >
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#D6DEE8] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
-              Your Style · Your Statement
+            <p className="text-xs font-medium tracking-[0.22em] text-[#1E446D] uppercase">
+              Curated Wardrobe
             </p>
-            <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#0B0B0D] uppercase sm:text-4xl">
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#071220] uppercase sm:text-4xl">
               Featured Rotation
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <label htmlFor="home-sort" className="text-xs font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <label
+              htmlFor="home-sort"
+              className="text-xs font-semibold tracking-[0.14em] text-[#4A5B6E] uppercase"
+            >
               Sort
             </label>
             <select
               id="home-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="h-11 border border-[#E4DFD6] bg-[#FAF8F5] px-3 text-xs font-semibold tracking-[0.1em] text-[#0B0B0D] uppercase focus:border-[#0B0B0D] focus:outline-none"
+              className="h-10 border border-[#D6DEE8] bg-white px-3 text-xs font-semibold tracking-[0.08em] text-[#071220] uppercase focus:border-[#0E233A] focus:outline-none"
             >
               <option value="newest">Newest</option>
               <option value="popular">Popularity</option>
@@ -238,34 +235,40 @@ export function HomePage({
           </div>
         </div>
 
-        {/* Filter Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#E4DFD6] py-4">
+        {/* Catalogue Filter Bar */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#D6DEE8] pb-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#646368] uppercase">
-              <SlidersHorizontal className="h-3.5 w-3.5" /> Filter:
+            <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-[#4A5B6E] uppercase">
+              <SlidersHorizontal className="h-3.5 w-3.5" /> Catalogue
             </span>
-            {['All', ...categories.map((c) => c.name)].map((catName) => (
-              <button
-                key={catName}
-                type="button"
-                onClick={() => setSelectedCategory(catName)}
-                className={`h-10 border px-3.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors ${
-                  selectedCategory === catName
-                    ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                    : 'border-[#E4DFD6] bg-transparent text-[#0B0B0D] hover:border-[#0B0B0D]'
-                }`}
-              >
-                {catName}
-              </button>
-            ))}
+            {['All', ...CATALOG_CATEGORIES].map((catName) => {
+              const count =
+                catName === 'All'
+                  ? products.length
+                  : products.filter((p) => p.category === catName).length;
+              return (
+                <button
+                  key={catName}
+                  type="button"
+                  onClick={() => setSelectedCategory(catName)}
+                  className={`h-9 border px-3.5 text-xs font-semibold tracking-[0.1em] uppercase whitespace-nowrap shrink-0 transition-colors ${
+                    selectedCategory === catName
+                      ? 'border-[#071220] bg-[#071220] text-white'
+                      : 'border-[#D6DEE8] bg-white text-[#071220] hover:border-[#071220]'
+                  }`}
+                >
+                  {catName} ({count})
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <select
               aria-label="Filter by size"
               value={selectedSize}
               onChange={(e) => setSelectedSize(e.target.value)}
-              className="h-10 border border-[#E4DFD6] bg-[#FAF8F5] px-3 text-xs font-semibold uppercase focus:border-[#0B0B0D] focus:outline-none"
+              className="h-9 border border-[#D6DEE8] bg-white px-3 text-xs font-semibold text-[#071220] uppercase focus:border-[#071220] focus:outline-none"
             >
               <option value="ALL">All Sizes</option>
               {STANDARD_SIZES.map((s) => (
@@ -279,20 +282,20 @@ export function HomePage({
               aria-label="Filter by maximum price"
               value={maxPriceKes}
               onChange={(e) => setMaxPriceKes(Number(e.target.value))}
-              className="h-10 border border-[#E4DFD6] bg-[#FAF8F5] px-3 text-xs font-semibold uppercase focus:border-[#0B0B0D] focus:outline-none"
+              className="h-9 border border-[#D6DEE8] bg-white px-3 text-xs font-semibold text-[#071220] uppercase focus:border-[#071220] focus:outline-none"
             >
               <option value={25000}>Any Price</option>
-              <option value={3000}>Under KES 3,000</option>
-              <option value={6000}>Under KES 6,000</option>
-              <option value={10000}>Under KES 10,000</option>
+              <option value={2500}>Under KES 2,500</option>
+              <option value={5000}>Under KES 5,000</option>
+              <option value={7500}>Under KES 7,500</option>
             </select>
 
-            <label className="inline-flex h-10 cursor-pointer items-center gap-2 border border-[#E4DFD6] px-3 text-xs font-semibold uppercase">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 border border-[#D6DEE8] bg-white px-3 text-xs font-semibold text-[#071220] uppercase">
               <input
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="accent-[#0B0B0D]"
+                className="accent-[#071220]"
               />
               In Stock
             </label>
@@ -300,44 +303,32 @@ export function HomePage({
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-xs tracking-[0.18em] text-[#646368] uppercase">
-            Loading live collection from Supabase...
+          <div className="py-20 text-center text-xs tracking-[0.18em] text-[#4A5B6E] uppercase">
+            Loading collection...
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="font-display text-xl font-bold uppercase">
-              {products.length === 0 ? 'No Published Pieces Yet' : 'No Matching Pieces'}
+            <h3 className="font-display text-2xl font-bold text-[#071220] uppercase">
+              No Matching Pieces
+            </h3>
+            <p className="mt-2 text-sm text-[#4A5B6E]">
+              Reset your active size, category, or price filter to browse all {products.length} items.
             </p>
-            <p className="mt-2 text-sm text-[#646368]">
-              {products.length === 0
-                ? 'Sign in at /admin to upload and publish your first MOOD BOUTIQUE pieces.'
-                : 'Try resetting your size, price, or category filter.'}
-            </p>
-            {products.length === 0 ? (
-              <button
-                type="button"
-                onClick={() => onNavigate('/admin')}
-                className="mt-5 inline-flex h-11 items-center bg-[#0B0B0D] px-6 text-xs font-semibold tracking-[0.14em] text-[#FAF8F5] uppercase"
-              >
-                Go to Admin Dashboard
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('All');
-                  setSelectedSize('ALL');
-                  setMaxPriceKes(25000);
-                  setInStockOnly(false);
-                }}
-                className="mt-5 inline-flex h-11 items-center border border-[#0B0B0D] px-6 text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#0B0B0D] hover:text-[#FAF8F5]"
-              >
-                Reset Filters
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('All');
+                setSelectedSize('ALL');
+                setMaxPriceKes(25000);
+                setInStockOnly(false);
+              }}
+              className="mt-5 inline-flex h-11 items-center border border-[#071220] bg-white px-6 text-xs font-semibold tracking-[0.16em] text-[#071220] uppercase hover:bg-[#071220] hover:text-white"
+            >
+              Reset Filters
+            </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -351,48 +342,45 @@ export function HomePage({
         )}
       </section>
 
-      {/* D. NEW ARRIVALS — JUST DROPPED */}
+      {/* D. JUST DROPPED — MIDNIGHT NAVY EDITORIAL BAND */}
       {newArrivals.length > 0 && (
-        <section className="bg-[#0B0B0D] px-4 py-20 text-[#FAF8F5] sm:px-6 lg:px-8">
+        <section className="bg-[#071220] px-4 py-20 text-white sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col justify-between gap-6 border-b border-[#1C1C20] pb-8 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-8 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#8B6F4E] uppercase">
+                <p className="text-xs font-medium tracking-[0.22em] text-[#8CB0D8] uppercase">
                   Editorial Release
                 </p>
-                <h2 className="font-display mt-2 text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-bold uppercase">
-                  JUST DROPPED
+                <h2 className="font-display mt-2 text-[clamp(2.25rem,5vw,4rem)] leading-none font-bold uppercase">
+                  Just Dropped
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('/new-arrivals')}
-                className="inline-flex h-11 items-center gap-2 border border-[#FAF8F5]/40 px-6 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#FAF8F5] hover:text-[#0B0B0D]"
+                className="inline-flex h-11 items-center gap-2 border border-white/40 px-6 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-white hover:text-[#071220]"
               >
-                Explore All New Arrivals <ArrowRight className="h-4 w-4" />
+                Explore New Arrivals <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
               {newArrivals.map((item, idx) => (
-                <div
-                  key={item.id}
-                  className={`flex flex-col ${idx === 1 ? 'md:translate-y-6' : ''}`}
-                >
+                <div key={item.id} className="flex flex-col">
                   <button
                     type="button"
                     onClick={() => onNavigate(`/product/${item.slug}`)}
-                    className="group relative aspect-[3/4] overflow-hidden bg-[#1C1C20] text-left"
+                    className="group relative aspect-[3/4] overflow-hidden bg-[#ECEFF3] p-5 text-left"
                   >
                     {item.images[0]?.url && (
                       <img
                         src={item.images[0].url}
                         alt={item.name}
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     )}
-                    <span className="font-mono-num absolute top-3 right-3 bg-[#0B0B0D]/80 px-2.5 py-1 text-[11px] font-medium text-[#FAF8F5]">
+                    <span className="font-mono-num absolute top-3 right-3 bg-[#071220]/85 px-2.5 py-1 text-[11px] font-medium text-white">
                       0{idx + 1}
                     </span>
                   </button>
@@ -404,11 +392,11 @@ export function HomePage({
                     >
                       {item.name}
                     </button>
-                    <span className="font-mono-num shrink-0 text-sm text-[#E4DFD6] tabular-nums">
+                    <span className="font-mono-num shrink-0 text-sm text-[#CBD6E2] tabular-nums">
                       {formatKes(item.priceKes)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#A3A1A8]">
+                  <p className="mt-1 text-xs text-[#9FB4C9]">
                     {item.category} · {item.colors.join(' / ')}
                   </p>
                 </div>
@@ -418,97 +406,125 @@ export function HomePage({
         </section>
       )}
 
-      {/* E. BRAND STORY */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      {/* E. ARCHITECTURAL STOREFRONT & BRAND PHILOSOPHY */}
+      <section className="border-t border-[#D6DEE8] bg-[#EAEFF5] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden bg-[#F3EFEA]">
+            <div className="flex aspect-[16/11] w-full items-end justify-center overflow-hidden border border-[#D6DEE8] bg-[#F8FAFC] p-4 sm:p-6">
               <img
-                src="/src/assets/images/mood_lifestyle_story_1796590726477.jpg"
-                alt="MOOD BOUTIQUE urban streetwear lifestyle"
+                src={STOREFRONT_IMAGE}
+                alt="mOOd BOUTIQUE physical corner storefront with signage and window display"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(7,18,32,0.14)]"
               />
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-6 lg:pl-8">
-            <p className="text-xs font-semibold tracking-[0.22em] text-[#8B6F4E] uppercase">
-              Brand Story
-            </p>
-            <h2 className="font-display text-3xl leading-[1.02] font-bold tracking-wide text-[#0B0B0D] uppercase sm:text-5xl">
-              MORE THAN FASHION. IT&apos;S A MOOD.
-            </h2>
-            <p className="text-base leading-relaxed text-[#646368]">
-              MOOD BOUTIQUE was built for people who dress with intention—blending architectural street silhouettes, heavyweight fabrics, and effortless everyday confidence. Every drop is curated to move cleanly from studio mornings to late-night city streets.
-            </p>
-            <p className="text-sm font-semibold tracking-[0.14em] text-[#0B0B0D] uppercase">
-              Your style. Your statement. Your mood.
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('/about')}
-                className="inline-flex h-12 items-center gap-2 border border-[#0B0B0D] px-7 text-xs font-semibold tracking-[0.16em] text-[#0B0B0D] uppercase transition-colors hover:bg-[#0B0B0D] hover:text-[#FAF8F5]"
-              >
-                Read Our Story <ArrowRight className="h-4 w-4" />
-              </button>
+          <div className="flex flex-col justify-between gap-10 lg:col-span-6 lg:pl-8">
+            <div className="space-y-6">
+              <p className="text-xs font-medium tracking-[0.22em] text-[#1E446D] uppercase">
+                The Space & Ethos
+              </p>
+              <h2 className="font-display text-3xl leading-[0.98] font-bold tracking-wide text-[#071220] uppercase sm:text-5xl">
+                Quiet Structure. Everyday Confidence.
+              </h2>
+              <p className="max-w-xl text-base leading-relaxed text-[#4A5B6E]">
+                Designed with restraint in mind, our boutique focuses on garments that hold their shape and earn their place in your daily rotation—graphic shirts, structured jackets, multi-pocket trousers, and durable boots.
+              </p>
+              <p className="text-sm font-semibold tracking-[0.16em] text-[#071220] uppercase">
+                Wear the mood · Your style · Your statement
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/about')}
+                  className="inline-flex h-12 items-center gap-2 bg-[#071220] px-7 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#173454]"
+                >
+                  Read Our Story <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/shop')}
+                  className="inline-flex h-12 items-center border border-[#071220] bg-white px-7 text-xs font-semibold tracking-[0.16em] text-[#071220] uppercase transition-colors hover:bg-[#071220] hover:text-white"
+                >
+                  Browse Full Catalogue
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 border-t border-[#D6DEE8] pt-8 sm:grid-cols-3">
+              <div>
+                <p className="font-display text-lg font-bold text-[#071220] uppercase">
+                  Same-Day Nairobi
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5B6E]">
+                  Rider dispatch across Nairobi for orders placed before 3:00 PM EAT.
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-[#071220] uppercase">
+                  Curated Quality
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5B6E]">
+                  Heavyweight cotton, washed twill cargos, denim outerwear, and leather boots.
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-[#071220] uppercase">
+                  7-Day Exchanges
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5B6E]">
+                  Simple size swaps on unworn garments with original tags attached.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* F. INSTAGRAM SECTION */}
-      <section className="border-t border-[#E4DFD6] bg-[#F3EFEA] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.22em] text-[#8B6F4E] uppercase">
-                @mood_boutique2
-              </p>
-              <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#0B0B0D] uppercase sm:text-4xl">
-                GET INTO THE MOOD.
-              </h2>
-              <p className="mt-2 max-w-lg text-sm text-[#646368]">
-                Follow our official Instagram for drop previews, restock alerts, and street styling.
-              </p>
-            </div>
-
-            <a
-              href="https://www.instagram.com/mood_boutique2/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-12 items-center gap-2.5 bg-[#0B0B0D] px-6 text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase transition-colors hover:bg-[#1C1C20]"
-            >
-              <Instagram className="h-4 w-4" />
-              Follow @mood_boutique2
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+      {/* F. CLEAN LOOKBOOK GALLERY */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-[#D6DEE8] pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-medium tracking-[0.22em] text-[#1E446D] uppercase">
+              Lookbook
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#071220] uppercase sm:text-4xl">
+              The Seasonal Edit
+            </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {lookbookFrames.map((frame, i) => (
-              <a
-                key={i}
-                href="https://www.instagram.com/mood_boutique2/"
-                target="_blank"
-                rel="noreferrer"
-                className="group relative aspect-square overflow-hidden bg-[#E4DFD6]"
-              >
+          <a
+            href="https://www.instagram.com/mood_boutique2/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#071220] uppercase underline underline-offset-8 transition-opacity hover:opacity-70"
+          >
+            Follow Latest Drops <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {editorialFrames.map((frame) => (
+            <button
+              key={frame.label}
+              type="button"
+              onClick={() => onNavigate('/shop')}
+              className="group flex flex-col text-left"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden bg-[#EAEFF5]">
                 <img
                   src={frame.src}
                   alt={frame.alt}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0B0B0D]/60 via-transparent to-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.12em] text-[#FAF8F5] uppercase">
-                    View on Instagram <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+              </div>
+              <span className="mt-3 text-xs font-semibold tracking-[0.14em] text-[#071220] uppercase group-hover:underline underline-offset-4">
+                {frame.label}
+              </span>
+            </button>
+          ))}
         </div>
       </section>
     </div>

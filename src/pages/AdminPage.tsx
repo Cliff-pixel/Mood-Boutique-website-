@@ -357,27 +357,27 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
   if (!configured) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-        <div className="border border-[#E4DFD6] bg-[#FAF8F5] p-6 sm:p-10">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
+        <div className="border border-[#D5DDE6] bg-[#F4F6F9] p-6 sm:p-10">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#234B75] uppercase">
             <Database className="h-4 w-4" /> Supabase Configuration Required
           </div>
           <h1 className="font-display mt-2 text-3xl font-bold uppercase">
             Connect Supabase to Activate /admin
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#646368]">
+          <p className="mt-3 text-sm leading-relaxed text-[#4F6073]">
             This storefront uses Supabase PostgreSQL, Storage, Auth, and Row Level Security for real-time product, photo, and order persistence. Add these environment variables before logging in:
           </p>
 
-          <div className="mt-6 border border-[#E4DFD6] bg-[#F3EFEA] p-4 font-mono-num text-xs leading-relaxed">
+          <div className="mt-6 border border-[#D5DDE6] bg-[#EBF0F5] p-4 font-mono-num text-xs leading-relaxed">
             <p>VITE_SUPABASE_URL=https://your-project-id.supabase.co</p>
             <p>VITE_SUPABASE_ANON_KEY=your-supabase-anon-public-key</p>
             <p>VITE_WHATSAPP_ORDER_NUMBER=2547XXXXXXXX</p>
           </div>
 
-          <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm text-[#646368]">
-            <li>Create a Supabase project and run <code className="bg-[#F3EFEA] px-1.5 py-0.5 text-[#0B0B0D]">supabase/schema.sql</code> in the SQL Editor.</li>
-            <li>Create the store owner account under <strong>Authentication → Users</strong> and insert its UUID into <code className="bg-[#F3EFEA] px-1.5 py-0.5 text-[#0B0B0D]">public.admin_users</code>.</li>
-            <li>Add <code className="bg-[#F3EFEA] px-1.5 py-0.5 text-[#0B0B0D]">VITE_SUPABASE_URL</code> and <code className="bg-[#F3EFEA] px-1.5 py-0.5 text-[#0B0B0D]">VITE_SUPABASE_ANON_KEY</code> to your environment or Netlify Site Settings, then redeploy/restart.</li>
+          <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm text-[#4F6073]">
+            <li>Create a Supabase project and run <code className="bg-[#EBF0F5] px-1.5 py-0.5 text-[#143252]">supabase/schema.sql</code> in the SQL Editor.</li>
+            <li>Create the store owner account under <strong>Authentication → Users</strong> and insert its UUID into <code className="bg-[#EBF0F5] px-1.5 py-0.5 text-[#143252]">public.admin_users</code>.</li>
+            <li>Add <code className="bg-[#EBF0F5] px-1.5 py-0.5 text-[#143252]">VITE_SUPABASE_URL</code> and <code className="bg-[#EBF0F5] px-1.5 py-0.5 text-[#143252]">VITE_SUPABASE_ANON_KEY</code> to your environment or Netlify Site Settings, then redeploy/restart.</li>
           </ol>
         </div>
       </div>
@@ -386,7 +386,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
 
   if (checkingAuth) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-20 text-center text-xs tracking-[0.18em] text-[#646368] uppercase">
+      <div className="mx-auto max-w-4xl px-4 py-20 text-center text-xs tracking-[0.18em] text-[#4F6073] uppercase">
         Verifying Store Owner Session...
       </div>
     );
@@ -395,19 +395,19 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
   if (!authenticated) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 sm:py-24">
-        <div className="border border-[#E4DFD6] bg-[#FAF8F5] p-8">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
+        <div className="border border-[#D5DDE6] bg-[#F4F6F9] p-8">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#234B75] uppercase">
             <Lock className="h-3.5 w-3.5" /> Store Owner Access Only
           </div>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-wide uppercase">
             Admin Sign In
           </h1>
-          <p className="mt-2 text-sm text-[#646368]">
+          <p className="mt-2 text-sm text-[#4F6073]">
             Sign in with your authorized MOOD BOUTIQUE administrator email and password. Public registration is disabled.
           </p>
 
           {authError && (
-            <div className="mt-4 flex items-start gap-2 border border-[#9A3412] bg-[#F3EFEA] p-3 text-xs text-[#9A3412]">
+            <div className="mt-4 flex items-start gap-2 border border-[#9F2B2B] bg-[#EBF0F5] p-3 text-xs text-[#9F2B2B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{authError}</span>
             </div>
@@ -425,7 +425,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="owner@moodboutique.com"
-                className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
               />
             </div>
 
@@ -440,14 +440,14 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="Enter password"
-                className="mt-1.5 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={signingIn}
-              className="flex h-12 w-full items-center justify-center bg-[#0B0B0D] text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase hover:bg-[#1C1C20] disabled:opacity-50"
+              className="flex h-12 w-full items-center justify-center bg-[#143252] text-xs font-semibold tracking-[0.16em] text-[#F4F6F9] uppercase hover:bg-[#1D446E] disabled:opacity-50"
             >
               {signingIn ? 'Signing In...' : 'Sign In to Dashboard'}
             </button>
@@ -460,9 +460,9 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E4DFD6] pb-6 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#D5DDE6] pb-6 lg:flex-row lg:items-center">
         <div>
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#8B6F4E] uppercase">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#234B75] uppercase">
             Supabase Live Storefront · {adminEmail}
           </p>
           <h1 className="font-display mt-1 text-3xl font-bold tracking-wide uppercase">
@@ -476,8 +476,8 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
             onClick={() => setActiveTab('overview')}
             className={`inline-flex h-11 items-center gap-2 border px-4 text-xs font-semibold tracking-[0.14em] uppercase ${
               activeTab === 'overview'
-                ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                : 'border-[#E4DFD6] text-[#0B0B0D]'
+                ? 'border-[#143252] bg-[#143252] text-[#F4F6F9]'
+                : 'border-[#D5DDE6] text-[#143252]'
             }`}
           >
             <LayoutDashboard className="h-4 w-4" /> Overview
@@ -487,8 +487,8 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
             onClick={() => setActiveTab('products')}
             className={`inline-flex h-11 items-center gap-2 border px-4 text-xs font-semibold tracking-[0.14em] uppercase ${
               activeTab === 'products'
-                ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                : 'border-[#E4DFD6] text-[#0B0B0D]'
+                ? 'border-[#143252] bg-[#143252] text-[#F4F6F9]'
+                : 'border-[#D5DDE6] text-[#143252]'
             }`}
           >
             <ShoppingBag className="h-4 w-4" /> Products ({metrics.totalProducts})
@@ -498,8 +498,8 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
             onClick={() => setActiveTab('orders')}
             className={`inline-flex h-11 items-center gap-2 border px-4 text-xs font-semibold tracking-[0.14em] uppercase ${
               activeTab === 'orders'
-                ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                : 'border-[#E4DFD6] text-[#0B0B0D]'
+                ? 'border-[#143252] bg-[#143252] text-[#F4F6F9]'
+                : 'border-[#D5DDE6] text-[#143252]'
             }`}
           >
             <Package className="h-4 w-4" /> Orders ({metrics.totalOrders})
@@ -507,7 +507,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex h-11 items-center gap-2 border border-[#E4DFD6] px-4 text-xs font-semibold tracking-[0.14em] text-[#646368] uppercase hover:border-[#0B0B0D] hover:text-[#0B0B0D]"
+            className="inline-flex h-11 items-center gap-2 border border-[#D5DDE6] px-4 text-xs font-semibold tracking-[0.14em] text-[#4F6073] uppercase hover:border-[#143252] hover:text-[#143252]"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>
@@ -515,14 +515,14 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
       </div>
 
       {feedback && (
-        <div className="mt-6 flex items-center gap-2 border border-[#0B0B0D] bg-[#F3EFEA] p-3 text-xs font-medium text-[#0B0B0D]">
+        <div className="mt-6 flex items-center gap-2 border border-[#143252] bg-[#EBF0F5] p-3 text-xs font-medium text-[#143252]">
           <Check className="h-4 w-4 shrink-0" />
           <span>{feedback}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="mt-6 flex items-center gap-2 border border-[#9A3412] bg-[#F3EFEA] p-3 text-xs text-[#9A3412]">
+        <div className="mt-6 flex items-center gap-2 border border-[#9F2B2B] bg-[#EBF0F5] p-3 text-xs text-[#9F2B2B]">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -532,50 +532,50 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
       {activeTab === 'overview' && (
         <div className="mt-8 space-y-10">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            <div className="border border-[#E4DFD6] bg-white p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <div className="border border-[#D5DDE6] bg-white p-5">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#4F6073] uppercase">
                 Total Products
               </p>
               <p className="font-mono-num mt-2 text-3xl font-bold tabular-nums">
                 {metrics.totalProducts}
               </p>
             </div>
-            <div className="border border-[#E4DFD6] bg-white p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <div className="border border-[#D5DDE6] bg-white p-5">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#4F6073] uppercase">
                 Active (Published)
               </p>
               <p className="font-mono-num mt-2 text-3xl font-bold tabular-nums">
                 {metrics.activeProducts}
               </p>
             </div>
-            <div className="border border-[#E4DFD6] bg-white p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <div className="border border-[#D5DDE6] bg-white p-5">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#4F6073] uppercase">
                 Out of Stock
               </p>
-              <p className="font-mono-num mt-2 text-3xl font-bold text-[#9A3412] tabular-nums">
+              <p className="font-mono-num mt-2 text-3xl font-bold text-[#9F2B2B] tabular-nums">
                 {metrics.outOfStockProducts}
               </p>
             </div>
-            <div className="border border-[#E4DFD6] bg-white p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <div className="border border-[#D5DDE6] bg-white p-5">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#4F6073] uppercase">
                 Total Orders
               </p>
               <p className="font-mono-num mt-2 text-3xl font-bold tabular-nums">
                 {metrics.totalOrders}
               </p>
             </div>
-            <div className="border border-[#E4DFD6] bg-white p-5">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#646368] uppercase">
+            <div className="border border-[#D5DDE6] bg-white p-5">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#4F6073] uppercase">
                 Pending Orders
               </p>
-              <p className="font-mono-num mt-2 text-3xl font-bold text-[#8B6F4E] tabular-nums">
+              <p className="font-mono-num mt-2 text-3xl font-bold text-[#234B75] tabular-nums">
                 {metrics.pendingOrders}
               </p>
             </div>
           </div>
 
-          <div className="border border-[#E4DFD6] bg-white p-6">
-            <div className="flex items-center justify-between border-b border-[#E4DFD6] pb-4">
+          <div className="border border-[#D5DDE6] bg-white p-6">
+            <div className="flex items-center justify-between border-b border-[#D5DDE6] pb-4">
               <h2 className="font-display text-xl font-bold uppercase">Recent Orders</h2>
               <button
                 type="button"
@@ -587,9 +587,9 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
             </div>
 
             {orders.length === 0 ? (
-              <p className="py-8 text-sm text-[#646368]">No customer orders recorded yet.</p>
+              <p className="py-8 text-sm text-[#4F6073]">No customer orders recorded yet.</p>
             ) : (
-              <div className="divide-y divide-[#E4DFD6]">
+              <div className="divide-y divide-[#D5DDE6]">
                 {orders.slice(0, 5).map((o) => (
                   <div
                     key={o.id}
@@ -599,7 +599,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                       <p className="font-mono-num text-sm font-bold">
                         {o.orderNumber} · {formatOrderStatus(o.status)}
                       </p>
-                      <p className="text-xs text-[#646368]">
+                      <p className="text-xs text-[#4F6073]">
                         {o.customerName} ({o.customerPhone}) · {o.deliveryLocation}
                       </p>
                     </div>
@@ -611,7 +611,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                         <button
                           type="button"
                           onClick={() => handleOrderStatusChange(o.id, 'fulfilled')}
-                          className="h-9 bg-[#0B0B0D] px-3 text-[11px] font-semibold tracking-[0.12em] text-[#FAF8F5] uppercase"
+                          className="h-9 bg-[#143252] px-3 text-[11px] font-semibold tracking-[0.12em] text-[#F4F6F9] uppercase"
                         >
                           Mark Fulfilled
                         </button>
@@ -631,7 +631,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
           <div className="lg:col-span-5">
             <form
               onSubmit={handleProductSubmit}
-              className="space-y-4 border border-[#E4DFD6] bg-[#F3EFEA] p-6"
+              className="space-y-4 border border-[#D5DDE6] bg-[#EBF0F5] p-6"
             >
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold uppercase">
@@ -658,7 +658,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Heavyweight Washed Charcoal Hoodie"
-                  className="mt-1 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                 />
               </div>
 
@@ -673,7 +673,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     min={1}
                     value={priceKes}
                     onChange={(e) => setPriceKes(e.target.value)}
-                    className="font-mono-num mt-1 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                    className="font-mono-num mt-1 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -686,7 +686,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     min={0}
                     value={stockQty}
                     onChange={(e) => setStockQty(e.target.value)}
-                    className="font-mono-num mt-1 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                    className="font-mono-num mt-1 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                   />
                 </div>
               </div>
@@ -698,7 +698,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as MainCategory)}
-                  className="mt-1 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                 >
                   {MAIN_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -718,7 +718,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Fabric weight, silhouette fit, styling details..."
-                  className="mt-1 w-full border border-[#E4DFD6] bg-white p-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1 w-full border border-[#D5DDE6] bg-white p-3 text-sm focus:border-[#143252] focus:outline-none"
                 />
               </div>
 
@@ -734,8 +734,8 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                       onClick={() => toggleSize(s)}
                       className={`min-h-[36px] border px-2.5 text-xs font-semibold uppercase ${
                         sizes.includes(s)
-                          ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                          : 'border-[#E4DFD6] bg-white text-[#0B0B0D]'
+                          ? 'border-[#143252] bg-[#143252] text-[#F4F6F9]'
+                          : 'border-[#D5DDE6] bg-white text-[#143252]'
                       }`}
                     >
                       {s}
@@ -753,7 +753,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                   value={colorsInput}
                   onChange={(e) => setColorsInput(e.target.value)}
                   placeholder="Washed Charcoal, Warm Cream"
-                  className="mt-1 h-11 w-full border border-[#E4DFD6] bg-white px-3 text-sm focus:border-[#0B0B0D] focus:outline-none"
+                  className="mt-1 h-11 w-full border border-[#D5DDE6] bg-white px-3 text-sm focus:border-[#143252] focus:outline-none"
                 />
               </div>
 
@@ -763,7 +763,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     type="checkbox"
                     checked={isPublished}
                     onChange={(e) => setIsPublished(e.target.checked)}
-                    className="accent-[#0B0B0D]"
+                    className="accent-[#143252]"
                   />
                   Published (Live)
                 </label>
@@ -772,7 +772,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     type="checkbox"
                     checked={isFeatured}
                     onChange={(e) => setIsFeatured(e.target.checked)}
-                    className="accent-[#0B0B0D]"
+                    className="accent-[#143252]"
                   />
                   Featured
                 </label>
@@ -781,7 +781,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     type="checkbox"
                     checked={isNewArrival}
                     onChange={(e) => setIsNewArrival(e.target.checked)}
-                    className="accent-[#0B0B0D]"
+                    className="accent-[#143252]"
                   />
                   New Arrival
                 </label>
@@ -790,17 +790,17 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     type="checkbox"
                     checked={isBestSeller}
                     onChange={(e) => setIsBestSeller(e.target.checked)}
-                    className="accent-[#0B0B0D]"
+                    className="accent-[#143252]"
                   />
                   Best Seller
                 </label>
               </div>
 
-              <div className="border-t border-[#E4DFD6] pt-4">
+              <div className="border-t border-[#D5DDE6] pt-4">
                 <label className="block text-xs font-semibold tracking-[0.12em] uppercase">
                   Upload Product Photographs (Supabase Storage)
                 </label>
-                <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-[#0B0B0D]/40 bg-white px-4 py-4 text-xs font-semibold uppercase hover:border-[#0B0B0D]">
+                <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 border border-dashed border-[#143252]/40 bg-white px-4 py-4 text-xs font-semibold uppercase hover:border-[#143252]">
                   <Upload className="h-4 w-4" />
                   {pendingFiles.length > 0
                     ? `${pendingFiles.length} image(s) selected`
@@ -818,7 +818,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     {pendingFiles.map((f, i) => (
                       <span
                         key={i}
-                        className="border border-[#E4DFD6] bg-white px-2 py-1 text-[11px] text-[#646368]"
+                        className="border border-[#D5DDE6] bg-white px-2 py-1 text-[11px] text-[#4F6073]"
                       >
                         {f.name}
                       </span>
@@ -830,7 +830,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
               <button
                 type="submit"
                 disabled={savingProduct}
-                className="flex h-12 w-full items-center justify-center gap-2 bg-[#0B0B0D] text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase hover:bg-[#1C1C20] disabled:opacity-50"
+                className="flex h-12 w-full items-center justify-center gap-2 bg-[#143252] text-xs font-semibold tracking-[0.16em] text-[#F4F6F9] uppercase hover:bg-[#1D446E] disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" />
                 {savingProduct
@@ -848,24 +848,24 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
             </h2>
 
             {products.length === 0 ? (
-              <div className="border border-[#E4DFD6] bg-white p-10 text-center text-sm text-[#646368]">
+              <div className="border border-[#D5DDE6] bg-white p-10 text-center text-sm text-[#4F6073]">
                 No products in Supabase yet. Add your first MOOD BOUTIQUE item on the left.
               </div>
             ) : (
               products.map((product) => (
-                <div key={product.id} className="border border-[#E4DFD6] bg-white p-5">
+                <div key={product.id} className="border border-[#D5DDE6] bg-white p-5">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase">
-                        <span className="text-[#8B6F4E]">{product.category}</span>
+                        <span className="text-[#234B75]">{product.category}</span>
                         <span>·</span>
-                        <span className={product.isPublished ? 'text-[#0B0B0D]' : 'text-[#9A3412]'}>
+                        <span className={product.isPublished ? 'text-[#143252]' : 'text-[#9F2B2B]'}>
                           {product.isPublished ? 'Published' : 'Unpublished Draft'}
                         </span>
-                        {product.stockQty <= 0 && <span className="text-[#9A3412]">· Out of Stock</span>}
+                        {product.stockQty <= 0 && <span className="text-[#9F2B2B]">· Out of Stock</span>}
                       </div>
-                      <h3 className="mt-1 text-base font-bold text-[#0B0B0D]">{product.name}</h3>
-                      <p className="font-mono-num mt-1 text-xs text-[#646368] tabular-nums">
+                      <h3 className="mt-1 text-base font-bold text-[#143252]">{product.name}</h3>
+                      <p className="font-mono-num mt-1 text-xs text-[#4F6073] tabular-nums">
                         {formatKes(product.priceKes)} · Stock: {product.stockQty} · Sizes:{' '}
                         {product.sizes.join(', ')}
                       </p>
@@ -875,7 +875,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                       <button
                         type="button"
                         onClick={() => handleTogglePublish(product)}
-                        className="inline-flex h-9 items-center gap-1.5 border border-[#E4DFD6] px-3 text-xs font-semibold uppercase hover:border-[#0B0B0D]"
+                        className="inline-flex h-9 items-center gap-1.5 border border-[#D5DDE6] px-3 text-xs font-semibold uppercase hover:border-[#143252]"
                       >
                         {product.isPublished ? (
                           <>
@@ -890,14 +890,14 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                       <button
                         type="button"
                         onClick={() => startEditProduct(product)}
-                        className="inline-flex h-9 items-center gap-1.5 border border-[#E4DFD6] px-3 text-xs font-semibold uppercase hover:border-[#0B0B0D]"
+                        className="inline-flex h-9 items-center gap-1.5 border border-[#D5DDE6] px-3 text-xs font-semibold uppercase hover:border-[#143252]"
                       >
                         <Edit3 className="h-3.5 w-3.5" /> Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteProduct(product)}
-                        className="inline-flex h-9 items-center gap-1.5 border border-[#E4DFD6] px-3 text-xs font-semibold text-[#9A3412] uppercase hover:border-[#9A3412]"
+                        className="inline-flex h-9 items-center gap-1.5 border border-[#D5DDE6] px-3 text-xs font-semibold text-[#9F2B2B] uppercase hover:border-[#9F2B2B]"
                       >
                         <Trash2 className="h-3.5 w-3.5" /> Delete
                       </button>
@@ -905,12 +905,12 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                   </div>
 
                   {/* Multi-Image Storage Manager */}
-                  <div className="mt-4 border-t border-[#E4DFD6] pt-4">
+                  <div className="mt-4 border-t border-[#D5DDE6] pt-4">
                     <div className="mb-3 flex items-center justify-between">
-                      <span className="text-xs font-semibold tracking-[0.12em] text-[#646368] uppercase">
+                      <span className="text-xs font-semibold tracking-[0.12em] text-[#4F6073] uppercase">
                         Photos ({product.images.length})
                       </span>
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 bg-[#0B0B0D] px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#FAF8F5] uppercase hover:bg-[#1C1C20]">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 bg-[#143252] px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#F4F6F9] uppercase hover:bg-[#1D446E]">
                         <ImagePlus className="h-3.5 w-3.5" /> Upload Photos
                         <input
                           type="file"
@@ -923,7 +923,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     </div>
 
                     {product.images.length === 0 ? (
-                      <p className="text-xs text-[#646368]">
+                      <p className="text-xs text-[#4F6073]">
                         No photos uploaded yet. Use Upload Photos to add images to Supabase Storage.
                       </p>
                     ) : (
@@ -932,10 +932,10 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                           <div
                             key={img.id}
                             className={`border p-1.5 ${
-                              img.isPrimary ? 'border-[#0B0B0D] bg-[#F3EFEA]' : 'border-[#E4DFD6]'
+                              img.isPrimary ? 'border-[#143252] bg-[#EBF0F5]' : 'border-[#D5DDE6]'
                             }`}
                           >
-                            <div className="relative aspect-[3/4] overflow-hidden bg-[#F3EFEA]">
+                            <div className="relative aspect-[3/4] overflow-hidden bg-[#EBF0F5]">
                               <img
                                 src={img.url}
                                 alt={img.alt}
@@ -943,7 +943,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                                 className="h-full w-full object-cover"
                               />
                               {img.isPrimary && (
-                                <span className="absolute top-1.5 left-1.5 bg-[#0B0B0D] px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-[#FAF8F5] uppercase">
+                                <span className="absolute top-1.5 left-1.5 bg-[#143252] px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-[#F4F6F9] uppercase">
                                   Main
                                 </span>
                               )}
@@ -954,15 +954,15 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleSetPrimary(product.id, img.id)}
-                                  className="inline-flex items-center gap-0.5 text-[#0B0B0D] hover:underline"
+                                  className="inline-flex items-center gap-0.5 text-[#143252] hover:underline"
                                 >
                                   <Star className="h-3 w-3" /> Main
                                 </button>
                               ) : (
-                                <span className="text-[#8B6F4E]">Primary</span>
+                                <span className="text-[#234B75]">Primary</span>
                               )}
 
-                              <label className="cursor-pointer text-[#646368] hover:text-[#0B0B0D] hover:underline">
+                              <label className="cursor-pointer text-[#4F6073] hover:text-[#143252] hover:underline">
                                 Replace
                                 <input
                                   type="file"
@@ -977,7 +977,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteImage(product, img)}
-                                className="text-[#9A3412] hover:underline"
+                                className="text-[#9F2B2B] hover:underline"
                               >
                                 Del
                               </button>
@@ -1000,34 +1000,34 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
           <h2 className="font-display text-xl font-bold uppercase">Customer Orders</h2>
 
           {orders.length === 0 ? (
-            <div className="border border-[#E4DFD6] bg-[#F3EFEA] p-12 text-center">
+            <div className="border border-[#D5DDE6] bg-[#EBF0F5] p-12 text-center">
               <p className="font-display text-lg font-bold uppercase">No Orders Yet</p>
-              <p className="mt-1 text-sm text-[#646368]">
+              <p className="mt-1 text-sm text-[#4F6073]">
                 Customer orders placed through checkout will appear here immediately.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               {orders.map((order) => (
-                <div key={order.id} className="border border-[#E4DFD6] bg-white p-5">
-                  <div className="flex flex-col justify-between gap-4 border-b border-[#E4DFD6] pb-4 lg:flex-row lg:items-center">
+                <div key={order.id} className="border border-[#D5DDE6] bg-white p-5">
+                  <div className="flex flex-col justify-between gap-4 border-b border-[#D5DDE6] pb-4 lg:flex-row lg:items-center">
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono-num text-sm font-bold text-[#0B0B0D]">
+                        <span className="font-mono-num text-sm font-bold text-[#143252]">
                           {order.orderNumber}
                         </span>
-                        <span className="text-xs text-[#646368]">
+                        <span className="text-xs text-[#4F6073]">
                           {formatDateShort(order.createdAt)}
                         </span>
-                        <span className="text-xs font-semibold text-[#8B6F4E] uppercase">
+                        <span className="text-xs font-semibold text-[#234B75] uppercase">
                           {order.paymentMethod.replace(/_/g, ' ')}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm font-medium text-[#0B0B0D]">
+                      <p className="mt-1 text-sm font-medium text-[#143252]">
                         {order.customerName} · {order.customerPhone}
                         {order.customerEmail ? ` · ${order.customerEmail}` : ''}
                       </p>
-                      <p className="mt-1 text-xs text-[#646368]">
+                      <p className="mt-1 text-xs text-[#4F6073]">
                         Delivery: {order.deliveryLocation}
                         {order.deliveryNotes ? ` (${order.deliveryNotes})` : ''}
                       </p>
@@ -1043,7 +1043,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                         onChange={(e) =>
                           handleOrderStatusChange(order.id, e.target.value as OrderStatus)
                         }
-                        className="h-10 border border-[#0B0B0D] bg-[#FAF8F5] px-3 text-xs font-semibold uppercase"
+                        className="h-10 border border-[#143252] bg-[#F4F6F9] px-3 text-xs font-semibold uppercase"
                       >
                         {ORDER_STATUSES.map((st) => (
                           <option key={st} value={st}>
@@ -1055,7 +1055,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                         <button
                           type="button"
                           onClick={() => handleOrderStatusChange(order.id, 'fulfilled')}
-                          className="inline-flex h-10 items-center gap-1.5 bg-[#0B0B0D] px-4 text-xs font-semibold tracking-[0.12em] text-[#FAF8F5] uppercase hover:bg-[#1C1C20]"
+                          className="inline-flex h-10 items-center gap-1.5 bg-[#143252] px-4 text-xs font-semibold tracking-[0.12em] text-[#F4F6F9] uppercase hover:bg-[#1D446E]"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" /> Mark Fulfilled
                         </button>
@@ -1063,7 +1063,7 @@ export function AdminPage({ onCatalogMutated }: AdminPageProps) {
                     </div>
                   </div>
 
-                  <ul className="mt-3 space-y-1.5 text-xs text-[#646368]">
+                  <ul className="mt-3 space-y-1.5 text-xs text-[#4F6073]">
                     {order.items.map((item) => (
                       <li key={item.id} className="flex justify-between">
                         <span>

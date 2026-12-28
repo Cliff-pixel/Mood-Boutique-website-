@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FAF8F5;
-  --bg-stone: #F3EFEA;
-  --ink-charcoal: #0B0B0D;
-  --ink-soft: #1C1C20;
-  --muted-slate: #646368;
-  --hairline: #E4DFD6;
-  --accent-bronze: #8B6F4E;
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #EAEFF5;
+  --navy-deep: #071220;
+  --navy-primary: #0E233A;
+  --navy-hover: #173454;
+  --ink-primary: #071220;
+  --ink-muted: #4A5B6E;
+  --hairline: #D6DEE8;
+  --accent-navy: #1E446D;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-cream);
-    color: var(--ink-charcoal);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
   }
 
   h1, h2, h3, .font-display {
@@ -31,4 +33,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

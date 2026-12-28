@@ -102,10 +102,29 @@ async function main() {
       return res.status(404).send('Build output not found.');
     });
   } else {
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ...(disableHmr ? { ws: false, hmr: false } : {}),
+      },
       appType: 'spa',
     });
+    if (disableHmr) {
+      app.get('/@vite/client', async (_req, res, next) => {
+        try {
+          const transformed = await vite.transformRequest('/@vite/client');
+          if (!transformed) return next();
+          const code = transformed.code.replace(
+            'transport.connect(createHMRHandler(handleMessage));',
+            '/* HMR disabled: skip WebSocket transport connection */'
+          );
+          return res.type('application/javascript').send(code);
+        } catch (err) {
+          return next(err);
+        }
+      });
+    }
     app.use(vite.middlewares);
   }
 

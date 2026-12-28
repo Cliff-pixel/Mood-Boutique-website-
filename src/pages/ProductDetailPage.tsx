@@ -48,7 +48,7 @@ export function ProductDetailPage({
         setSelectedSize(res.product.sizes[0] || 'One Size');
         setSelectedColor(res.product.colors[0] || 'Standard');
         updatePageSeo({
-          title: `${res.product.name} | MOOD BOUTIQUE`,
+          title: `${res.product.name} | mOOd BOUTIQUE`,
           description: res.product.description.slice(0, 155),
           image: res.product.images[0]?.url,
           path: `/product/${res.product.slug}`,
@@ -63,7 +63,7 @@ export function ProductDetailPage({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-20 text-center text-xs tracking-[0.18em] text-[#646368] uppercase">
+      <div className="mx-auto max-w-7xl px-4 py-20 text-center text-xs tracking-[0.18em] text-[#4F6073] uppercase">
         Loading piece...
       </div>
     );
@@ -72,12 +72,14 @@ export function ProductDetailPage({
   if (error || !product) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold uppercase">Piece Not Found</h1>
-        <p className="mt-3 text-sm text-[#646368]">{error || 'This item is unavailable.'}</p>
+        <h1 className="font-display text-3xl font-bold text-[#0B1E33] uppercase">
+          Piece Not Found
+        </h1>
+        <p className="mt-3 text-sm text-[#4F6073]">{error || 'This item is unavailable.'}</p>
         <button
           type="button"
           onClick={() => onNavigate('/shop')}
-          className="mt-6 inline-flex h-12 items-center bg-[#0B0B0D] px-8 text-xs font-semibold tracking-[0.16em] text-[#FAF8F5] uppercase"
+          className="mt-6 inline-flex h-12 items-center bg-[#143252] px-8 text-xs font-semibold tracking-[0.16em] text-white uppercase hover:bg-[#1D446E]"
         >
           Back to Shop
         </button>
@@ -89,7 +91,7 @@ export function ProductDetailPage({
   const outOfStock = product.stockQty <= 0;
 
   const directWhatsAppText = [
-    `Hi MOOD BOUTIQUE, I would like to order:`,
+    `Hi mOOd BOUTIQUE, I would like to order:`,
     `• ${product.name}`,
     `• Size: ${selectedSize}`,
     `• Colour: ${selectedColor}`,
@@ -110,30 +112,30 @@ export function ProductDetailPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs text-[#646368]">
-        <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#0B0B0D]">
+      <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs text-[#4F6073]">
+        <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#0B1E33]">
           Home
         </button>
         <span>/</span>
-        <button type="button" onClick={() => onNavigate('/shop')} className="hover:text-[#0B0B0D]">
+        <button type="button" onClick={() => onNavigate('/shop')} className="hover:text-[#0B1E33]">
           Shop
         </button>
         <span>/</span>
-        <span className="text-[#0B0B0D]">{product.name}</span>
+        <span className="text-[#0B1E33]">{product.name}</span>
       </nav>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="space-y-4 lg:col-span-7">
-          <div className="aspect-[3/4] w-full overflow-hidden bg-[#F3EFEA]">
+          <div className="aspect-[3/4] w-full overflow-hidden bg-[#ECEFF3] p-6 sm:p-10">
             {activeImg ? (
               <img
                 src={activeImg}
                 alt={product.name}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-xs uppercase text-[#646368]">
+              <div className="flex h-full items-center justify-center text-xs text-[#4F6073] uppercase">
                 No Image Uploaded
               </div>
             )}
@@ -148,7 +150,7 @@ export function ProductDetailPage({
                   onClick={() => setActiveImageIdx(idx)}
                   className={`aspect-[3/4] overflow-hidden border transition-all ${
                     idx === activeImageIdx
-                      ? 'border-[#0B0B0D] opacity-100'
+                      ? 'border-[#143252] opacity-100'
                       : 'border-transparent opacity-65 hover:opacity-100'
                   }`}
                 >
@@ -167,31 +169,31 @@ export function ProductDetailPage({
         <div className="lg:col-span-5">
           <div className="space-y-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#8B6F4E] uppercase">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#234B75] uppercase">
                 <span>{product.category}</span>
                 {product.isNewArrival && <span>· Just Dropped</span>}
                 {product.isBestSeller && <span>· Best Seller</span>}
               </div>
 
-              <h1 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#0B0B0D] uppercase sm:text-4xl">
+              <h1 className="font-display mt-2 text-3xl font-bold tracking-wide text-[#0B1E33] uppercase sm:text-4xl">
                 {product.name}
               </h1>
 
-              <p className="font-mono-num mt-3 text-2xl font-semibold text-[#0B0B0D] tabular-nums">
+              <p className="font-mono-num mt-3 text-2xl font-semibold text-[#0B1E33] tabular-nums">
                 {formatKes(product.priceKes)}
               </p>
             </div>
 
-            <p className="border-t border-[#E4DFD6] pt-5 text-sm leading-relaxed text-[#646368]">
+            <p className="border-t border-[#D5DDE6] pt-5 text-sm leading-relaxed text-[#4F6073]">
               {product.description}
             </p>
 
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold tracking-[0.14em] uppercase">
+                <span className="text-xs font-semibold tracking-[0.14em] text-[#0A111A] uppercase">
                   Select Size
                 </span>
-                <span className="text-xs text-[#646368]">Street relaxed fit</span>
+                <span className="text-xs text-[#4F6073]">Street relaxed fit</span>
               </div>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {product.sizes.map((s) => (
@@ -201,8 +203,8 @@ export function ProductDetailPage({
                     onClick={() => setSelectedSize(s)}
                     className={`min-h-[44px] min-w-[52px] border px-4 text-xs font-semibold uppercase transition-colors ${
                       selectedSize === s
-                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                        : 'border-[#E4DFD6] bg-transparent text-[#0B0B0D] hover:border-[#0B0B0D]'
+                        ? 'border-[#143252] bg-[#143252] text-white'
+                        : 'border-[#D5DDE6] bg-white text-[#0A111A] hover:border-[#143252]'
                     }`}
                   >
                     {s}
@@ -212,8 +214,8 @@ export function ProductDetailPage({
             </div>
 
             <div>
-              <span className="text-xs font-semibold tracking-[0.14em] uppercase">
-                Colour: <span className="font-normal text-[#646368]">{selectedColor}</span>
+              <span className="text-xs font-semibold tracking-[0.14em] text-[#0A111A] uppercase">
+                Colour: <span className="font-normal text-[#4F6073]">{selectedColor}</span>
               </span>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {product.colors.map((c) => (
@@ -223,8 +225,8 @@ export function ProductDetailPage({
                     onClick={() => setSelectedColor(c)}
                     className={`min-h-[44px] border px-4 text-xs font-medium transition-colors ${
                       selectedColor === c
-                        ? 'border-[#0B0B0D] bg-[#0B0B0D] text-[#FAF8F5]'
-                        : 'border-[#E4DFD6] text-[#0B0B0D] hover:border-[#0B0B0D]'
+                        ? 'border-[#143252] bg-[#143252] text-white'
+                        : 'border-[#D5DDE6] bg-white text-[#0A111A] hover:border-[#143252]'
                     }`}
                   >
                     {c}
@@ -233,13 +235,13 @@ export function ProductDetailPage({
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E4DFD6] pt-5">
-              <div className="inline-flex items-center border border-[#E4DFD6]">
+            <div className="flex items-center justify-between border-t border-[#D5DDE6] pt-5">
+              <div className="inline-flex items-center border border-[#D5DDE6] bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="inline-flex h-11 w-11 items-center justify-center hover:bg-[#F3EFEA]"
+                  className="inline-flex h-11 w-11 items-center justify-center hover:bg-[#EBF0F5]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -251,13 +253,13 @@ export function ProductDetailPage({
                   onClick={() => setQuantity((q) => Math.min(Math.max(1, product.stockQty), q + 1))}
                   disabled={outOfStock || quantity >= product.stockQty}
                   aria-label="Increase quantity"
-                  className="inline-flex h-11 w-11 items-center justify-center hover:bg-[#F3EFEA] disabled:opacity-40"
+                  className="inline-flex h-11 w-11 items-center justify-center hover:bg-[#EBF0F5] disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
 
-              <span className="text-xs font-semibold tracking-[0.1em] text-[#646368] uppercase">
+              <span className="text-xs font-semibold tracking-[0.1em] text-[#4F6073] uppercase">
                 {outOfStock ? 'Out of Stock' : `In Stock · ${product.stockQty} Left`}
               </span>
             </div>
@@ -267,7 +269,7 @@ export function ProductDetailPage({
                 type="button"
                 disabled={outOfStock}
                 onClick={() => onAddToCart(product, selectedSize, selectedColor, quantity)}
-                className="flex h-13 w-full items-center justify-center bg-[#0B0B0D] text-xs font-semibold tracking-[0.18em] text-[#FAF8F5] uppercase transition-colors hover:bg-[#1C1C20] disabled:cursor-not-allowed disabled:bg-[#646368]"
+                className="flex h-13 w-full items-center justify-center bg-[#143252] text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#1D446E] disabled:cursor-not-allowed disabled:bg-[#4F6073]"
               >
                 {outOfStock ? 'Sold Out' : `Add to Bag — ${formatKes(product.priceKes * quantity)}`}
               </button>
@@ -276,28 +278,28 @@ export function ProductDetailPage({
                 href={buildWhatsAppUrl(whatsappNumber, directWhatsAppText)}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-12 w-full items-center justify-center gap-2 border border-[#0B0B0D] text-xs font-semibold tracking-[0.16em] text-[#0B0B0D] uppercase transition-colors hover:bg-[#F3EFEA]"
+                className="flex h-12 w-full items-center justify-center gap-2 border border-[#143252] bg-white text-xs font-semibold tracking-[0.16em] text-[#0B1E33] uppercase transition-colors hover:bg-[#EBF0F5]"
               >
                 <MessageCircle className="h-4 w-4" /> Order via WhatsApp
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 border-t border-[#E4DFD6] pt-5 text-xs text-[#646368]">
-              <span className="inline-flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#0B0B0D] uppercase">
+            <div className="flex flex-wrap items-center gap-4 border-t border-[#D5DDE6] pt-5 text-xs text-[#4F6073]">
+              <span className="inline-flex items-center gap-1.5 font-semibold tracking-[0.12em] text-[#0B1E33] uppercase">
                 <Share2 className="h-3.5 w-3.5" /> Share
               </span>
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`Check out ${product.name} at MOOD BOUTIQUE (${formatKes(product.priceKes)}): ${window.location.href}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`Check out ${product.name} at mOOd BOUTIQUE (${formatKes(product.priceKes)}): ${window.location.href}`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="underline underline-offset-4 hover:text-[#0B0B0D]"
+                className="underline underline-offset-4 hover:text-[#0B1E33]"
               >
                 WhatsApp
               </a>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[#0B0B0D]"
+                className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-[#0B1E33]"
               >
                 {copied ? (
                   <>
@@ -315,8 +317,8 @@ export function ProductDetailPage({
       </div>
 
       {related.length > 0 && (
-        <section className="mt-20 border-t border-[#E4DFD6] pt-14">
-          <h2 className="font-display text-2xl font-bold tracking-wide uppercase sm:text-3xl">
+        <section className="mt-20 border-t border-[#D5DDE6] pt-14">
+          <h2 className="font-display text-2xl font-bold tracking-wide text-[#0B1E33] uppercase sm:text-3xl">
             Complete the Mood
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

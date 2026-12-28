@@ -9,6 +9,7 @@ import {
   type Product,
   type ProductImage,
 } from '../shared/types.ts';
+import { INITIAL_CATALOG_PRODUCTS } from '../data/catalog.ts';
 import { isSupabaseConfigured, supabase } from './supabase.ts';
 
 const STORAGE_BUCKET = 'product-images';
@@ -220,7 +221,17 @@ export const api = {
   },
 
   async getPublishedProducts(search?: string): Promise<Product[]> {
-    if (!isSupabaseConfigured() || !supabase) return [];
+    if (!isSupabaseConfigured() || !supabase) {
+      if (!search || !search.trim()) return INITIAL_CATALOG_PRODUCTS;
+      const q = search.trim().toLowerCase();
+      return INITIAL_CATALOG_PRODUCTS.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.colors.some((c) => c.toLowerCase().includes(q))
+      );
+    }
 
     let query = supabase
       .from('products')
@@ -239,6 +250,21 @@ export const api = {
   },
 
   async getProductBySlug(slug: string): Promise<{ product: Product; related: Product[] }> {
+    if (!isSupabaseConfigured() || !supabase) {
+      const found = INITIAL_CATALOG_PRODUCTS.find((p) => p.slug === slug);
+      if (!found) throw new Error('Product not found.');
+      const sameCategory = INITIAL_CATALOG_PRODUCTS.filter(
+        (p) => p.id !== found.id && p.category === found.category
+      );
+      const others = INITIAL_CATALOG_PRODUCTS.filter(
+        (p) => p.id !== found.id && p.category !== found.category
+      );
+      return {
+        product: found,
+        related: [...sameCategory, ...others].slice(0, 4),
+      };
+    }
+
     const sb = requireSupabase();
     const { data, error } = await sb
       .from('products')
@@ -297,6 +323,66 @@ export const api = {
     paymentMethod: PaymentMethod;
     items: Array<{ productId: string; size: string; color: string; quantity: number }>;
   }): Promise<OrderConfirmation> {
+    if (!isSupabaseConfigured() || !supabase) {
+      const now = new Date();
+      const dateCode = now.toISOString().slice(2, 10).replace(/-/g, '');
+      const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const orderNumber = `MB-${dateCode}-${rand}`;
+
+      let subtotalKes = 0;
+      const itemLines: string[] = [];
+      payload.items.forEach((reqItem, idx) => {
+        const prod = INITIAL_CATALOG_PRODUCTS.find((p) => p.id === reqItem.productId);
+        if (!prod) return;
+        const lineTotal = prod.priceKes * reqItem.quantity;
+        subtotalKes += lineTotal;
+        itemLines.push(
+          `${idx + 1}. ${prod.name} | Size: ${reqItem.size} | Colour: ${reqItem.color} | Qty: ${reqItem.quantity} | KES ${lineTotal.toLocaleString('en-KE')}`
+        );
+      });
+
+      if (itemLines.length === 0) {
+        throw new Error('Your shopping bag is empty or contains unavailable items.');
+      }
+
+      const totalKes = subtotalKes + DELIVERY_FEE_NAIROBI_KES;
+      const status: OrderStatus =
+        payload.paymentMethod === 'mpesa_stk'
+          ? 'awaiting_mpesa'
+          : payload.paymentMethod === 'pay_on_delivery'
+            ? 'pending_delivery_payment'
+            : 'pending_whatsapp';
+
+      const waMessage = [
+        `mOOd BOUTIQUE — NEW ORDER (${orderNumber})`,
+        '',
+        'Items:',
+        ...itemLines,
+        '',
+        `Subtotal: KES ${subtotalKes.toLocaleString('en-KE')}`,
+        `Delivery: KES ${DELIVERY_FEE_NAIROBI_KES.toLocaleString('en-KE')}`,
+        `Total: KES ${totalKes.toLocaleString('en-KE')}`,
+        '',
+        `Customer: ${payload.customerName.trim()}`,
+        `Phone: ${payload.customerPhone.trim()}`,
+        `Delivery Location: ${payload.deliveryLocation.trim()}`,
+        ...(payload.deliveryNotes?.trim() ? [`Notes: ${payload.deliveryNotes.trim()}`] : []),
+        '',
+        'Please confirm availability and delivery dispatch.',
+      ].join('\n');
+
+      return {
+        id: `local-${orderNumber}`,
+        order_number: orderNumber,
+        status,
+        subtotal_kes: subtotalKes,
+        delivery_fee_kes: DELIVERY_FEE_NAIROBI_KES,
+        total_kes: totalKes,
+        whatsapp_message: waMessage,
+        created_at: now.toISOString(),
+      };
+    }
+
     const sb = requireSupabase();
 
     const { data, error } = await sb.rpc('place_mood_order', {

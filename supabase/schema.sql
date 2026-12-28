@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS public.products (
   name text NOT NULL CHECK (char_length(trim(name)) >= 2),
   description text NOT NULL DEFAULT '',
   price_kes integer NOT NULL CHECK (price_kes > 0),
-  category text NOT NULL CHECK (category IN ('Streetwear', 'Tops', 'Bottoms', 'Dresses', 'Shoes', 'Accessories')),
+  category text NOT NULL CHECK (category IN ('Shirts', 'Jackets', 'Trousers', 'Shoes', 'Streetwear', 'Tops', 'Bottoms', 'Dresses', 'Accessories')),
   sizes text[] NOT NULL DEFAULT ARRAY['M', 'L'],
   colors text[] NOT NULL DEFAULT ARRAY['Black'],
   stock_qty integer NOT NULL DEFAULT 0 CHECK (stock_qty >= 0),

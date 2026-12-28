@@ -25,7 +25,7 @@ export function updatePageSeo(params: {
     ? params.image.startsWith('http')
       ? params.image
       : `${origin}${params.image}`
-    : `${origin}/src/assets/images/mood_campaign_hero_1796590726356.jpg`;
+    : `${origin}/src/assets/images/mood_editorial_hero_1798423275857.jpg`;
 
   setMetaContent('meta[property="og:image"]', imgUrl);
   setMetaContent('meta[name="twitter:image"]', imgUrl);
